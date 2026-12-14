@@ -22,7 +22,7 @@ const DEFAULT_SUGGESTIONS = [
 ];
 
 const INITIAL_GREETING =
-  'Chào bé! Mình là Gia Sư của Moon đây ✨. Mình có thể hướng dẫn bé tất cả các môn Lớp 3 (Toán, Tiếng Việt, Tiếng Anh, Tự nhiên & Xã hội...). Em hãy gõ câu hỏi, bấm micro 🎙️ hoặc chụp ảnh 📷 đề bài gửi Gia Sư nhé!';
+  'Chào bé! Mình là Gia Sư của Moon đây ✨. Mình sẽ cùng bé chinh phục tất cả các môn Lớp 3 (Toán, Tiếng Việt, Tiếng Anh, Tự nhiên & Xã hội...) bằng cách gợi mở từng bước để bé tự tìm ra cách làm nhé! Em hãy gõ câu hỏi, bấm micro 🎙️ hoặc chụp ảnh 📷 đề bài gửi Gia Sư nào!';
 
 const formatInline = (text: string): React.ReactNode => {
   const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
@@ -635,7 +635,7 @@ export const Grade3TutorFab: React.FC<Grade3TutorFabProps> = ({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span>Gia Sư của Moon đang đọc đề và suy nghĩ bài giải...</span>
+                <span>Gia Sư của Moon đang đọc đề và chuẩn bị câu hỏi gợi ý...</span>
                 <span className="inline-flex gap-0.5">
                   <span className="animate-bounce">.</span>
                   <span className="animate-bounce delay-100">.</span>

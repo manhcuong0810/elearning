@@ -309,6 +309,45 @@ describe('POST /api/tutor', () => {
     expect(systemPrompt).toMatch(/Tự nhiên và Xã hội/i);
   });
 
+  it('instructs the AI tutor to use Socratic step-by-step questioning instead of giving away the solution immediately', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              role: 'assistant',
+              content: 'Đề bài cho biết điều gì rồi bé nhỉ?',
+            },
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const req = new Request('http://localhost:3000/api/tutor', {
+      method: 'POST',
+      body: JSON.stringify({
+        message: 'Giải hộ em bài: Có 3 giỏ cam, mỗi giỏ có 12 quả. Hỏi có tất cả bao nhiêu quả cam?',
+      }),
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+    const res = await POST(req);
+    expect(res.status).toBe(200);
+
+    const deepseekCall = mockFetch.mock.calls.find((c) =>
+      String(c[0]).includes('api.deepseek.com')
+    );
+    expect(deepseekCall).toBeDefined();
+    const sentBody = JSON.parse(deepseekCall![1].body);
+    const systemPrompt = sentBody.messages[0].content;
+
+    expect(systemPrompt).toMatch(/KHÔNG đưa bài giải|KHÔNG giải sẵn|không đưa đáp án/i);
+    expect(systemPrompt).toMatch(/hỏi từng câu|1 câu hỏi/i);
+    expect(systemPrompt).toMatch(/tự tìm ra cách làm|tự suy nghĩ/i);
+  });
+
   it('GET /api/tutor returns incoming text, photo, and video messages from Telegram getUpdates', async () => {
     process.env.TELEGRAM_BOT_TOKEN = '9112563920:TEST_TOKEN';
     process.env.TELEGRAM_CHAT_ID = '640222844';
