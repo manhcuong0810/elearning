@@ -238,4 +238,29 @@ describe('Grade3TutorFab', () => {
     expect(videoEl).toBeDefined();
     expect(videoEl.getAttribute('src')).toBe('/api/tutor?fileId=video_901');
   });
+
+  it('toggles between compact popup and fullscreen page mode when expand button is clicked', () => {
+    render(<Grade3TutorFab />);
+    fireEvent.click(screen.getByTestId('grade3-tutor-fab-btn'));
+
+    const tutorWindow = screen.getByTestId('grade3-tutor-window');
+    const expandBtn = screen.getByTestId('tutor-expand-btn');
+
+    expect(expandBtn).toBeDefined();
+    expect(expandBtn.className).toMatch(/min-w-\[40px\]|min-h-\[40px\]|min-w-\[44px\]|min-w-\[48px\]/);
+    expect(tutorWindow.getAttribute('data-expanded')).toBe('false');
+    expect(tutorWindow.className).toContain('w-[94vw]');
+
+    // Click to expand to fullscreen page
+    fireEvent.click(expandBtn);
+    expect(tutorWindow.getAttribute('data-expanded')).toBe('true');
+    expect(tutorWindow.className).toContain('inset-0');
+    expect(expandBtn.getAttribute('aria-label')).toMatch(/Thu nhỏ/i);
+
+    // Click again to collapse back to popup
+    fireEvent.click(expandBtn);
+    expect(tutorWindow.getAttribute('data-expanded')).toBe('false');
+    expect(tutorWindow.className).toContain('w-[94vw]');
+    expect(expandBtn.getAttribute('aria-label')).toMatch(/Mở rộng/i);
+  });
 });
